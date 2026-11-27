@@ -160,13 +160,22 @@ All files          |     100 |     85.6 |     100 |     100 |
 
 ## 9. Hướng dẫn nộp bài
 
-1. Thay thế placeholder `MA_SINH_VIEN` bằng mã sinh viên thật của bạn (ví dụ: `B25DCCQ010_LTWNC_TH03`).
-2. Khởi tạo remote repository trên GitHub/GitLab:
-   ```bash
-   git remote add origin https://github.com/<tai-khoan>/MA_SINH_VIEN_LTWNC_TH03.git
-   git branch -M main
-   git push -u origin main
-   ```
-3. **Lưu ý quan trọng:**
-   - Cài đặt repository ở chế độ **Public** theo yêu cầu đề bài.
-   - Kiểm tra kỹ không commit file `.env.local`, các file build output (`.next`) hay `node_modules`.
+- **Mã sinh viên:** `B23DCCC040`
+- **Tên repository:** `B23DCCC040_LTWNC_TH03`
+- **Địa chỉ repository:** `https://github.com/nguyendong2512/B23DCCC040_LTWNC_TH03.git`
+
+Lệnh đã thực thi để kết nối và đẩy mã nguồn lên GitHub:
+```bash
+git remote add origin https://github.com/nguyendong2512/B23DCCC040_LTWNC_TH03.git
+git branch -M master
+git push -u origin master
+```
+
+**Lưu ý quan trọng:**
+- Repository được thiết lập ở chế độ **Public** theo yêu cầu đề bài.
+- Các commit được đẩy tuần tự theo từng phần:
+  1. `feat(part1)`: Hoàn thành Phần 1 - Trang công khai SSG/SSR/ISR
+  2. `feat(part2)`: Hoàn thành Phần 2 - Auth.js v5, proxy RBAC và kiểm duyệt tin admin
+  3. `feat(part3)`: Hoàn thành Phần 3 - Kiểm tra dữ liệu, form đăng tin và quản lý tin cá nhân
+  4. `test(part4)`: Hoàn thành Phần 4 - Vitest, React Testing Library, coverage 100% và README
+- Bảo mật: Không commit file `.env.local`, các file build output (`.next`) hay `node_modules`.
