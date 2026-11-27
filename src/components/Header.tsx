@@ -21,8 +21,18 @@ export function Header() {
   const [directUser, setDirectUser] = useState<UserInfo | null>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  // Đồng bộ session khi tải trang hoặc khi đổi đường dẫn (sau khi đăng nhập/đăng xuất)
+  const isLoginPage = Boolean(
+    pathname && (pathname === '/login' || pathname.startsWith('/login'))
+  );
+
+  // Đồng bộ session khi đổi đường dẫn (sau khi đăng nhập/đăng xuất)
   useEffect(() => {
+    if (isLoginPage) {
+      setDirectUser(null);
+      setShowDropdown(false);
+      return;
+    }
+
     update().catch(() => {});
     fetch('/api/auth/session')
       .then((res) => (res.ok ? res.json() : null))
@@ -34,7 +44,7 @@ export function Header() {
         }
       })
       .catch(() => {});
-  }, [pathname, update]);
+  }, [pathname, isLoginPage, update]);
 
   // Đóng dropdown khi click ra bên ngoài
   useEffect(() => {
@@ -52,7 +62,8 @@ export function Header() {
     };
   }, []);
 
-  const currentUser = session?.user || directUser;
+  // Ở trang đăng nhập (/login), tuyệt đối không hiển thị thông tin người dùng cũ
+  const currentUser = isLoginPage ? null : (session?.user || directUser);
 
   return (
     <header className="header">
@@ -208,7 +219,7 @@ export function Header() {
                 </div>
               )}
             </div>
-          ) : status === 'loading' ? (
+          ) : status === 'loading' && !isLoginPage ? (
             <span className="user-loading">...</span>
           ) : (
             <Link href="/login" className="btn-login">
