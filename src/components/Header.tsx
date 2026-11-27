@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { useSession } from 'next-auth/react';
 import { usePathname } from 'next/navigation';
-import { logoutAction, logoutToLoginAction } from '@/app/actions/auth';
+import { logoutAction } from '@/app/actions/auth';
 import type { Role } from '@/types';
 
 interface UserInfo {
@@ -188,23 +188,20 @@ export function Header() {
                       </Link>
                     )}
 
-                    <form action={logoutToLoginAction} style={{ width: '100%' }}>
-                      <button
-                        type="submit"
-                        className="btn-secondary"
-                        style={{ width: '100%', padding: '6px 12px' }}
-                      >
-                        Đổi tài khoản (Đăng nhập lại)
-                      </button>
-                    </form>
-
                     <form action={logoutAction} style={{ width: '100%' }}>
                       <button
                         type="submit"
                         className="btn-danger"
-                        style={{ width: '100%', padding: '6px 12px' }}
+                        style={{
+                          width: '100%',
+                          padding: '8px 12px',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          gap: '6px',
+                        }}
                       >
-                        Đăng xuất (Về trang chủ)
+                        Đăng xuất
                       </button>
                     </form>
                   </div>

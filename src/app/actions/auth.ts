@@ -3,7 +3,7 @@
 import { signOut } from '@/auth';
 
 export async function logoutAction(): Promise<void> {
-  await signOut({ redirectTo: '/' });
+  await signOut({ redirectTo: '/login' });
 }
 
 export async function logoutToLoginAction(): Promise<void> {
