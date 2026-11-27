@@ -2,8 +2,9 @@
 
 import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import { useSession, signOut } from 'next-auth/react';
+import { useSession } from 'next-auth/react';
 import { usePathname } from 'next/navigation';
+import { logoutAction, logoutToLoginAction } from '@/app/actions/auth';
 import type { Role } from '@/types';
 
 interface UserInfo {
@@ -20,7 +21,7 @@ export function Header() {
   const [directUser, setDirectUser] = useState<UserInfo | null>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  // Đồng bộ session khi tải trang hoặc khi đổi đường dẫn (sau khi đăng nhập)
+  // Đồng bộ session khi tải trang hoặc khi đổi đường dẫn (sau khi đăng nhập/đăng xuất)
   useEffect(() => {
     update().catch(() => {});
     fetch('/api/auth/session')
@@ -52,11 +53,6 @@ export function Header() {
   }, []);
 
   const currentUser = session?.user || directUser;
-
-  const handleLogout = async () => {
-    setDirectUser(null);
-    await signOut({ callbackUrl: '/' });
-  };
 
   return (
     <header className="header">
@@ -104,13 +100,11 @@ export function Header() {
                 <span className="dropdown-caret">▾</span>
               </button>
 
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="btn-logout"
-              >
-                Đăng xuất
-              </button>
+              <form action={logoutAction} style={{ display: 'inline' }}>
+                <button type="submit" className="btn-logout">
+                  Đăng xuất
+                </button>
+              </form>
 
               {/* Popup hiển thị thông tin người dùng / quản trị viên khi click */}
               {showDropdown && (
@@ -166,7 +160,14 @@ export function Header() {
                       </span>
                     </div>
                   </div>
-                  <div className="dropdown-footer">
+                  <div
+                    className="dropdown-footer"
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '8px',
+                    }}
+                  >
                     {currentUser.role === 'admin' ? (
                       <Link
                         href="/admin"
@@ -186,6 +187,26 @@ export function Header() {
                         Xem tin đăng của tôi
                       </Link>
                     )}
+
+                    <form action={logoutToLoginAction} style={{ width: '100%' }}>
+                      <button
+                        type="submit"
+                        className="btn-secondary"
+                        style={{ width: '100%', padding: '6px 12px' }}
+                      >
+                        Đổi tài khoản (Đăng nhập lại)
+                      </button>
+                    </form>
+
+                    <form action={logoutAction} style={{ width: '100%' }}>
+                      <button
+                        type="submit"
+                        className="btn-danger"
+                        style={{ width: '100%', padding: '6px 12px' }}
+                      >
+                        Đăng xuất (Về trang chủ)
+                      </button>
+                    </form>
                   </div>
                 </div>
               )}
